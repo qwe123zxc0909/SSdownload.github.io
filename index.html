@@ -209,8 +209,62 @@
             transition: color 0.2s;
         }
         .close-btn:hover { color: #fff; }
-        .modal-content h2 { font-size: 1.6rem; margin-bottom: 0.8rem; color: var(--text); }
+        .modal-content h2 { font-size: 1.6rem; margin-bottom: 0.4rem; color: var(--text); }
         .modal-content p { font-size: 1.05rem; color: var(--muted); margin-bottom: 2rem; }
+
+        /* Версия сборки */
+        .version-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            margin-bottom: 1.6rem;
+            border-radius: 999px;
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            background: rgba(139, 92, 246, 0.12);
+            color: #c4b5fd;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* Вкладки в модалке */
+        .tabs {
+            display: flex; gap: 0.4rem;
+            padding: 0.3rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 0.55rem 0.8rem;
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .tab-btn:hover { color: var(--text); }
+        .tab-btn.active {
+            background: var(--grad);
+            color: #fff;
+        }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+
+        .empty-state {
+            padding: 2rem 1rem;
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
         .modal-actions { display: flex; flex-direction: column; gap: 1rem; }
 
         /* Кнопки внутри модалки */
@@ -328,9 +382,22 @@
         <div class="modal-content">
             <button class="close-btn" onclick="closeModal()">&times;</button>
             <h2>Create aero SS</h2>
-            <p>Сборка Create Aeronautics от ~STAFF_STUDIO~</p>
-            <div class="modal-actions">
-                <a href="https://drive.google.com/drive/folders/1bGIQVzgM66DYQcDq5NvCPE9ZvmQ2ZgZQ?usp=drive_link" target="_blank" rel="noopener" class="btn">Скачать с Google Drive</a>
+            <span class="version-badge">Версия 1.0.0</span>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab(event, 'tab-about')">Описание</button>
+                <button class="tab-btn" onclick="switchTab(event, 'tab-changelog')">Изменения</button>
+            </div>
+
+            <div id="tab-about" class="tab-panel active">
+                <p>Сборка Create Aeronautics от ~STAFF_STUDIO~</p>
+                <div class="modal-actions">
+                    <a href="https://drive.google.com/drive/folders/1bGIQVzgM66DYQcDq5NvCPE9ZvmQ2ZgZQ?usp=drive_link" target="_blank" rel="noopener" class="btn">Скачать с Google Drive</a>
+                </div>
+            </div>
+
+            <div id="tab-changelog" class="tab-panel">
+                <div class="empty-state">Пока ничего не написано</div>
             </div>
         </div>
     </div>
@@ -344,6 +411,14 @@
         function closeModal() { document.getElementById('myModal').classList.remove('active'); }
         function closeModalOutside(event) { if (event.target.id === 'myModal') closeModal(); }
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+        function switchTab(event, panelId) {
+            const content = event.currentTarget.closest('.modal-content');
+            content.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            content.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            content.querySelector('#' + panelId).classList.add('active');
+        }
 
         // Анимация появления секций
         const observer = new IntersectionObserver((entries) => {
