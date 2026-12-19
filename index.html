@@ -216,7 +216,7 @@
         .version-badge {
             display: inline-block;
             padding: 3px 10px;
-            margin-bottom: 1.6rem;
+            margin-bottom: 0.8rem;
             border-radius: 999px;
             border: 1px solid rgba(139, 92, 246, 0.4);
             background: rgba(139, 92, 246, 0.12);
@@ -224,6 +224,24 @@
             font-size: 0.8rem;
             font-weight: 600;
             letter-spacing: 0.5px;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .meta-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1.6rem;
+        }
+        .meta-badge {
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--muted);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
             font-family: 'Space Grotesk', sans-serif;
         }
 
@@ -383,6 +401,10 @@
             <button class="close-btn" onclick="closeModal()">&times;</button>
             <h2>Create aero SS</h2>
             <span class="version-badge">Версия 1.0.0</span>
+            <div class="meta-badges">
+                <span class="meta-badge">NeoForge 21.1.268</span>
+                <span class="meta-badge">Версия игры 1.21.1</span>
+            </div>
 
             <div class="tabs">
                 <button class="tab-btn active" onclick="switchTab(event, 'tab-about')">Описание</button>
