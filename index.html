@@ -283,6 +283,18 @@
             font-size: 0.95rem;
         }
 
+        .note-box {
+            margin-bottom: 1.5rem;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(250, 204, 21, 0.25);
+            background: rgba(250, 204, 21, 0.07);
+            color: #fde68a;
+            font-size: 0.95rem;
+            text-align: left;
+        }
+        .note-box strong { display: block; margin-bottom: 0.25rem; color: #facc15; }
+
         .modal-actions { display: flex; flex-direction: column; gap: 1rem; }
 
         /* Кнопки внутри модалки */
@@ -388,10 +400,13 @@
     <!-- 03 · Карты -->
     <section id="maps" class="content-section reveal">
         <h2 class="section-title">Карты</h2>
-        <div class="soon-card">
-            <span class="status status-not">❌ Не выпущено</span>
-            <h3>Скоро</h3>
-            <p>Здесь скоро появятся мои карты для Minecraft.</p>
+        <div class="card" onclick="openMapModal()">
+            <div class="card-info">
+                <span class="status status-done">✅ Выпущено</span>
+                <h3>PortalMod</h3>
+                <p>Карта для Minecraft · Forge 1.16.5. Нажмите, чтобы узнать подробнее.</p>
+            </div>
+            <div class="card-arrow">→</div>
         </div>
     </section>
 
@@ -424,14 +439,37 @@
         </div>
     </div>
 
+    <!-- Модальное окно карты -->
+    <div id="mapModal" class="modal-overlay" onclick="closeModalOutside(event)">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2>PortalMod</h2>
+            <div class="meta-badges">
+                <span class="meta-badge">Платформа Forge</span>
+                <span class="meta-badge">Версия игры 1.16.5</span>
+                <span class="meta-badge">Версия Forge 36.2.42</span>
+            </div>
+            <div class="note-box">
+                <strong>Примечание:</strong>
+                Зайдите в управление и измените бег!
+            </div>
+            <div class="modal-actions">
+                <a href="https://drive.google.com/file/d/13y9RA4GJjn8hSuyWBj4ZFxErsJzn6fn6/view?usp=sharing" target="_blank" rel="noopener" class="btn">Скачать с Google Drive</a>
+            </div>
+        </div>
+    </div>
+
     <footer>
         <p>© ~STAFF_STUDIO~. Все права защищены.</p>
     </footer>
 
     <script>
         function openModal() { document.getElementById('myModal').classList.add('active'); }
-        function closeModal() { document.getElementById('myModal').classList.remove('active'); }
-        function closeModalOutside(event) { if (event.target.id === 'myModal') closeModal(); }
+        function openMapModal() { document.getElementById('mapModal').classList.add('active'); }
+        function closeModal() {
+            document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+        }
+        function closeModalOutside(event) { if (event.target.classList.contains('modal-overlay')) event.target.classList.remove('active'); }
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
 
         function switchTab(event, panelId) {
