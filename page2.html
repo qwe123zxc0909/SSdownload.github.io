@@ -331,6 +331,46 @@
         }
         .callout strong { color: #93c5fd; }
 
+        /* Блок ModrinthProxy */
+        .proxy-block {
+            padding: 1.4rem 1.5rem;
+            border-radius: 14px;
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            background: rgba(139, 92, 246, 0.08);
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+        .proxy-block > p { margin-bottom: 0.9rem; }
+        .proxy-block > p strong { color: #c4b5fd; }
+        .domain-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 0.45rem 1rem;
+            margin: 0 0 1rem;
+            padding: 0.9rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(0, 0, 0, 0.25);
+        }
+        .domain-list li {
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: 0.86rem;
+            color: #e9d5ff;
+            word-break: break-word;
+        }
+        .proxy-block a {
+            color: #93c5fd;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dashed rgba(147, 197, 253, 0.5);
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        .proxy-block a:hover {
+            color: #bfdbfe;
+            border-color: #bfdbfe;
+        }
+
         footer {
             margin-top: auto; padding: 2rem; text-align: center;
             color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border);
@@ -452,6 +492,24 @@
                 <li>Linux (.deb / .rpm): установите через менеджер пакетов или командами <code>sudo apt install ./Sborka_0.0.11_amd64.deb</code> / <code>sudo dnf install ./Sborka-0.0.11-1.x86_64.rpm</code>.</li>
             </ol>
             <a href="https://sborkamc.ru/download" target="_blank" rel="noopener" class="app-download">Скачать Sborka →</a>
+        </div>
+    </section>
+
+    <!-- ModrinthProxy -->
+    <section class="content-section reveal">
+        <h2 class="section-title">Если нужен работающий Modrinth</h2>
+        <div class="proxy-block">
+            <p><strong>Важно:</strong> если Modrinth не открывается или не работает, добавьте эти домены в <code>list-general</code> в запрете (или в исключения), либо просто зайдите на сайт <strong>ModrinthProxy</strong> — <a href="https://modrinth.black" target="_blank" rel="noopener">https://modrinth.black</a>. Он работает через прокси, скачивая всё с Modrinth.</p>
+            <ul class="domain-list">
+                <li>modrinth.com</li>
+                <li>api.modrinth.com</li>
+                <li>cdn.modrinth.com</li>
+                <li>docs.modrinth.com</li>
+                <li>modrinth.invalid</li>
+                <li>blog.modrinth.com</li>
+                <li>rinth.notion.site</li>
+                <li>status.modrinth.com</li>
+            </ul>
         </div>
     </section>
 
