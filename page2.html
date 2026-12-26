@@ -261,15 +261,17 @@
         }
         .steps li {
             counter-increment: step;
-            display: flex;
-            gap: 0.7rem;
-            align-items: flex-start;
+            position: relative;
+            padding-left: 2.2rem;
             color: var(--text);
             font-size: 0.95rem;
         }
         .steps li::before {
             content: counter(step);
-            flex: 0 0 1.5rem;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 1.5rem;
             height: 1.5rem;
             display: inline-flex;
             align-items: center;
@@ -280,7 +282,6 @@
             color: #c4b5fd;
             font-size: 0.78rem;
             font-weight: 700;
-            margin-top: 1px;
         }
         .steps code, .app-card p code, .app-card > p code, .steps-title + .steps code, .callout code, .page-head code {
             font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
@@ -290,7 +291,9 @@
             background: rgba(255, 255, 255, 0.07);
             border: 1px solid var(--border);
             color: #e9d5ff;
-            word-break: break-word;
+            white-space: normal;
+            word-break: normal;
+            overflow-wrap: break-word;
         }
 
         /* Список Java */
@@ -371,6 +374,75 @@
             border-color: #bfdbfe;
         }
 
+        /* Навигация по разделам страницы */
+        .section-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1.5rem 1rem;
+        }
+        .section-nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            white-space: nowrap;
+        }
+        .section-nav a:hover {
+            color: var(--text);
+        }
+        .content-section { scroll-margin-top: 90px; }
+
+        .app-card p strong { color: var(--text); }
+        .steps a, .app-card p a, .features a {
+            color: #93c5fd;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dashed rgba(147, 197, 253, 0.5);
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        .steps a:hover, .app-card p a:hover, .features a:hover {
+            color: #bfdbfe;
+            border-color: #bfdbfe;
+        }
+        .features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin: 0.5rem 0 1rem;
+        }
+        .features li {
+            position: relative;
+            padding-left: 1.1rem;
+            color: var(--muted);
+            font-size: 0.93rem;
+        }
+        .features li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.65em;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--purple);
+        }
+        .who-for {
+            margin-top: 0.6rem;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            background: rgba(59, 130, 246, 0.07);
+            color: var(--text);
+            font-size: 0.92rem;
+        }
+
         footer {
             margin-top: auto; padding: 2rem; text-align: center;
             color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border);
@@ -393,10 +465,9 @@
         <div class="header-right">
             <nav>
                 <ul>
-                    <li><a href="index.html#modpacks">Сборки</a></li>
-                    <li><a href="index.html#resources">Ресурспаки</a></li>
-                    <li><a href="index.html#maps">Карты</a></li>
-                    <li><a href="page2.html" class="active">Лаунчеры и Java</a></li>
+                    <li><a href="#java">Java</a></li>
+                    <li><a href="#launchers">Лаунчеры</a></li>
+                    <li><a href="#network">Игра по сети</a></li>
                 </ul>
             </nav>
             <a href="index.html" class="btn-header">← На главную</a>
@@ -410,7 +481,7 @@
     </section>
 
     <!-- Лаунчеры -->
-    <section class="content-section reveal">
+    <section id="launchers" class="content-section reveal">
         <h2 class="section-title">Лаунчеры</h2>
 
         <div class="app-card">
@@ -514,7 +585,7 @@
     </section>
 
     <!-- Java -->
-    <section class="content-section reveal">
+    <section id="java" class="content-section reveal">
         <h2 class="section-title">Какую Java ставить</h2>
         <p style="color: var(--muted); font-size: 0.95rem; margin-bottom: 1.2rem;">Разные версии Minecraft требуют разные версии Java. Установщики можно ставить все сразу — они не мешают друг другу, лаунчеру достаточно указать нужный <code>java.exe</code>.</p>
         <div class="java-list">
@@ -542,7 +613,7 @@
     </section>
 
     <!-- Установка Java -->
-    <section class="content-section reveal">
+    <section id="java-install" class="content-section reveal">
         <h2 class="section-title">Установка Java в Windows</h2>
         <div class="app-card">
             <ol class="steps">
@@ -556,6 +627,75 @@
 
         <div class="callout">
             <strong>Совет:</strong> официальный лаунчер, Modrinth App и Prism Launcher обычно сами скачивают нужную Java. Вручную её ставят, если лаунчер не смог скачать нужную версию, для старых сборок (Java 8) или для запуска тестового сервера.
+        </div>
+    </section>
+
+    <!-- Игра по сети -->
+    <section id="network" class="content-section reveal">
+        <h2 class="section-title">Игра по сети</h2>
+
+        <div class="app-card">
+            <h3>e4steam — игра через Steam</h3>
+            <p><strong>Что это.</strong> Бесплатный мод с открытым исходным кодом (форк популярного e4mc), который открывает ваш одиночный мир Minecraft для друзей через сеть Steam. Не нужны белый IP, проброс портов и настройка роутера — трафик идёт напрямую между игроками или через ретрансляторы Valve. Steam должен быть запущен и выполнен вход на компьютере у всех участников.</p>
+            <div class="steps-title">Как использовать:</div>
+            <ol class="steps">
+                <li>Скачайте мод e4steam с CurseForge: <a href="https://www.curseforge.com/minecraft/mc-mods/e4steam" target="_blank" rel="noopener">curseforge.com/minecraft/mc-mods/e4steam</a> — под вашу версию Minecraft и загрузчик (Fabric, Quilt, Forge или NeoForge).</li>
+                <li>Установите подходящий <code>.jar</code> в папку <code>mods</code>. Мод нужен всем игрокам, версия Minecraft и мода должна совпадать.</li>
+                <li>Запустите Steam и войдите в аккаунт.</li>
+                <li>Зайдите в свой одиночный мир, откройте меню паузы и выберите «Открыть для сети» (Open to LAN).</li>
+                <li>Выберите режим доступа: «Steam Friends» (для друзей из Steam) или «Invite Only» (только по приглашению).</li>
+                <li>Нажмите «Invite Friends» и пригласите друга через оверлей Steam (Shift + Tab) — либо отправьте короткий адрес вида <code>s-...</code>, который сгенерирует мод.</li>
+                <li>Друг принимает приглашение и присоединяется к вашему миру.</li>
+            </ol>
+            <div class="steps-title">Особенности:</div>
+            <ul class="features">
+                <li>До 32 игроков, включая хозяина мира.</li>
+                <li>Поддержка голосового чата: UDP-трафик модов Simple Voice Chat и Plasmo Voice передаётся через Steam.</li>
+                <li>Основная платформа — Windows x64; сборки для Linux и macOS экспериментальные.</li>
+                <li>Работает и с выделенным сервером, а не только с одиночным миром.</li>
+            </ul>
+            <div class="who-for"><strong>Кому подойдёт:</strong> тем, у кого у всех друзей есть Steam и кто хочет играть без настройки чего-либо.</div>
+        </div>
+
+        <div class="app-card">
+            <h3>Essential — бесплатный хостинг миров</h3>
+            <p><strong>Что это.</strong> Мод, который добавляет в Minecraft бесплатный хостинг миров: вы запускаете свой мир, приглашаете друзей — и они играют с вами, как на сервере. Соединение работает по P2P-технологии через ваш компьютер, платить за сервер не нужно. Кроме того, в Essential есть встроенный мессенджер, группы, приглашения, система скриншотов, библиотека скинов, косметика и эмоции.</p>
+            <div class="steps-title">Как использовать:</div>
+            <ol class="steps">
+                <li>Скачайте установщик с официального сайта: <a href="https://essential.gg" target="_blank" rel="noopener">essential.gg</a> — есть версии для Windows и macOS.</li>
+                <li>Установите мод и запустите Minecraft (поддерживаются Fabric, Forge и NeoForge; версии 1.8, 1.12 и 1.16–1.21+). Мод нужен всем участникам.</li>
+                <li>При первом запуске войдите в свой аккаунт, как попросит мод.</li>
+                <li>Добавьте друзей: откройте меню Social → раздел друзей → добавьте друга по нику.</li>
+                <li>Начните хостить мир любым из способов:
+                    <ul class="features" style="margin-top:0.4rem;">
+                        <li>из главного меню: нажмите Host в меню Essential → выберите мир → Start Hosting → отметьте друзей для приглашения и подтвердите (Add Members);</li>
+                        <li>из мира: откройте меню паузы → Host → Start Hosting.</li>
+                    </ul>
+                </li>
+                <li>Друзья получают приглашение в меню Social: выбирают вас в чате и нажимают кнопку Join Game.</li>
+            </ol>
+            <p><strong>Важно:</strong> хостинг работает, пока ваш компьютер включён и мир открыт. Если играете с модами или сборкой, у всех должны стоять одинаковые моды.</p>
+            <div class="who-for"><strong>Кому подойдёт:</strong> тем, кто хочет «одна кнопка — и все в игре», плюс не против дополнительных функций вроде косметики и чата.</div>
+        </div>
+
+        <div class="app-card">
+            <h3>Radmin VPN — виртуальная локальная сеть</h3>
+            <p><strong>Что это.</strong> Бесплатная программа (без рекламы и платных функций), которая объединяет компьютеры в одну виртуальную локальную сеть через интернет. Работает по P2P, шифрует трафик (AES-256), ведёт политику отсутствия логов. После подключения все участники «видят» друг друга как в одной локальной сети — и Minecraft по локальной сети начинает работать как обычно.</p>
+            <div class="steps-title">Как использовать:</div>
+            <ol class="steps">
+                <li>Скачайте и установите Radmin VPN на компьютеры всех игроков (Windows 7, 8, 10, 11): <a href="https://www.radmin-vpn.com/ru/" target="_blank" rel="noopener">radmin-vpn.com/ru/</a></li>
+                <li>Хозяин нажимает «Создать сеть», придумывает название сети и пароль и передаёт их друзьям.</li>
+                <li>Друзья нажимают «Присоединиться к сети» и вводят название и пароль.</li>
+                <li>Все участники появляются в списке сети — напротив имени хозяина будет его IP-адрес (например, <code>26.x.x.x</code>).</li>
+                <li>Хозяин запускает Minecraft и открывает мир для сети: меню паузы → «Открыть для сети» (Minecraft покажет порт) — либо запускает отдельный сервер.</li>
+                <li>Друзья заходят в Minecraft → «Сетевая игра» → «Прямое подключение» и вводят адрес хозяина: <code>его_IP_Radmin:порт</code> (например, <code>26.10.20.30:54321</code>).</li>
+            </ol>
+            <div class="steps-title">Особенности:</div>
+            <ul class="features">
+                <li>Работает с любой игрой и любой версией Minecraft, в том числе с серверами и сборками.</li>
+                <li>Хозяину нужно открыть мир/сервер, пока он сам или его компьютер доступен.</li>
+                <li>Если «Сетевая игра» не видит мир автоматически — помогает ручное подключение по IP-адресу Radmin.</li>
+            </ul>
         </div>
     </section>
 
