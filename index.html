@@ -238,6 +238,28 @@
         .status-done { color: #34d399; border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.1); }
         .status-not { color: #f87171; border-color: rgba(239, 68, 68, 0.3); background: rgba(239, 68, 68, 0.1); }
 
+        /* Обозначения статусов */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.6rem 1.6rem;
+            max-width: 900px;
+            margin: 0 auto 3.5rem;
+            padding: 1rem 1.5rem;
+        }
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+        .legend-item .legend-icon {
+            font-size: 1rem;
+            line-height: 1;
+        }
+
         .card-arrow {
             font-size: 1.5rem; color: var(--muted);
             transition: all 0.3s ease;
@@ -448,6 +470,13 @@
         <p>Эксклюзивные сборки, ресурспаки и карты для Minecraft. Всё создано с вниманием к деталям.</p>
         <a href="page2.html" class="hero-cta">Лаунчеры и Java <span>→</span></a>
     </section>
+
+    <!-- Обозначения статусов -->
+    <div class="legend reveal">
+        <span class="legend-item"><span class="legend-icon">❌</span> — провалено или считается говном</span>
+        <span class="legend-item"><span class="legend-icon">🛠️</span> — будет изменятся или всё ещё в работе</span>
+        <span class="legend-item"><span class="legend-icon">✅</span> — закончено полностью</span>
+    </div>
 
     <!-- 01 · Сборки -->
     <section id="modpacks" class="content-section reveal">
