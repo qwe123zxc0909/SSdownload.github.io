@@ -224,6 +224,35 @@
             background: rgba(20, 20, 30, 0.8);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 15px rgba(139, 92, 246, 0.1);
         }
+        .card + .card { margin-top: 1.2rem; }
+
+        /* Описание карты в модальном окне */
+        .map-desc {
+            text-align: left;
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+        .map-desc p {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin-bottom: 0.8rem;
+        }
+        .map-desc ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            margin-bottom: 0.8rem;
+        }
+        .map-desc li strong { color: var(--text); }
+        .map-insp {
+            margin-top: 0.9rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
         .card-info h3 { font-size: 1.3rem; margin-bottom: 0.3rem; color: var(--text); }
         .card-info p { color: var(--muted); font-size: 0.95rem; }
         
@@ -512,7 +541,38 @@
             </div>
             <div class="card-arrow">→</div>
         </div>
+        <div class="card" onclick="openLastEscapeModal()">
+            <div class="card-info">
+                <span class="status status-progress">🛠 В работе</span>
+                <h3>Last Escape</h3>
+                <p>Карта для Minecraft · Forge 1.20.1. Нажмите, чтобы узнать подробнее.</p>
+            </div>
+            <div class="card-arrow">→</div>
+        </div>
     </section>
+
+    <!-- Модальное окно карты Last Escape -->
+    <div id="lastEscapeModal" class="modal-overlay" onclick="closeModalOutside(event)">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2>Last Escape</h2>
+            <div class="meta-badges">
+                <span class="meta-badge">Платформа Forge</span>
+                <span class="meta-badge">Версия игры 1.20.1</span>
+                <span class="meta-badge">Версия Forge 47.4.29</span>
+            </div>
+            <div class="map-desc">
+                <p>Вы с друзьями играете на 3 картах: Офис, Магазин, Школа.</p>
+                <ul>
+                    <li><strong>Офис:</strong> Один из этажей где работают за компьютерами.</li>
+                    <li><strong>Магазин:</strong> Закупиться пора? Хотя вас там просто убьют...</li>
+                    <li><strong>Школа:</strong> Опять учится? Нет будем убивать)</li>
+                </ul>
+                <p>Бегайте друг от друга и попробуйте прожить до конца таймера</p>
+                <div class="map-insp">(По мотивам Forsaken, DBD)</div>
+            </div>
+        </div>
+    </div>
 
     <!-- Модальное окно сборки -->
     <div id="myModal" class="modal-overlay" onclick="closeModalOutside(event)">
@@ -570,6 +630,7 @@
     <script>
         function openModal() { document.getElementById('myModal').classList.add('active'); }
         function openMapModal() { document.getElementById('mapModal').classList.add('active'); }
+        function openLastEscapeModal() { document.getElementById('lastEscapeModal').classList.add('active'); }
         function closeModal() {
             document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
         }
