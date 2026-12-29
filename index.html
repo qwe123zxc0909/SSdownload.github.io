@@ -5,9 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0b0b13">
     <title>~STAFF_STUDIO~ — Minecraft Projects</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #0a0a0f;
@@ -24,10 +21,10 @@
             margin: 0; padding: 0; box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: auto; }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
             background-color: var(--bg);
             background-image: linear-gradient(180deg, #0d0d18 0%, var(--bg) 55%, #0a0a12 100%);
             color: var(--text);
@@ -36,39 +33,17 @@
             overflow-x: hidden;
         }
 
-        /* Приятный фон: сетка и мягкое свечение */
-        body::before {
-            content: '';
-            position: fixed; inset: 0; z-index: 0;
-            pointer-events: none;
+        /* Свечение через мягкие радиальные градиенты без blur и анимации */
+        body {
             background-image:
-                linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-            background-size: 56px 56px;
-            -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 70%);
-            mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 70%);
+                radial-gradient(circle at 12% 18%, rgba(59, 130, 246, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 88% 78%, rgba(139, 92, 246, 0.14) 0%, transparent 42%),
+                linear-gradient(180deg, #0d0d18 0%, var(--bg) 55%, #0a0a12 100%);
+            background-attachment: scroll;
         }
-        body::after {
-            content: '';
-            position: fixed; inset: -15%; z-index: 0;
-            pointer-events: none;
-            background:
-                radial-gradient(38% 42% at 18% 24%, rgba(59, 130, 246, 0.26), transparent 70%),
-                radial-gradient(42% 46% at 82% 72%, rgba(139, 92, 246, 0.28), transparent 70%),
-                radial-gradient(34% 38% at 72% 14%, rgba(34, 211, 238, 0.12), transparent 70%),
-                radial-gradient(40% 42% at 24% 86%, rgba(236, 72, 153, 0.10), transparent 70%);
-            filter: blur(36px);
-            animation: aurora 22s ease-in-out infinite alternate;
-            will-change: transform;
-        }
-        header, .hero, .content-section, footer { position: relative; z-index: 1; }
+        header, .hero, .content-section, footer, .legend { position: relative; z-index: 1; }
 
-        @keyframes aurora {
-            0% { transform: translate3d(-2%, -1%, 0) scale(1); }
-            100% { transform: translate3d(2%, 2%, 0) scale(1.06); }
-        }
-
-        h1, h2, h3, .logo { font-family: 'Space Grotesk', sans-serif; }
+        h1, h2, h3, .logo { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
 
         ::selection { background: var(--purple); color: #fff; }
         ::-webkit-scrollbar { width: 8px; }
@@ -78,8 +53,7 @@
         /* Шапка */
         header {
             position: sticky; top: 0; z-index: 100;
-            background: rgba(10, 10, 15, 0.7);
-            backdrop-filter: blur(12px);
+            background: rgba(10, 10, 15, 0.94);
             border-bottom: 1px solid var(--border);
             padding: 1.1rem 2.5rem;
             display: flex; justify-content: space-between; align-items: center;
@@ -120,7 +94,7 @@
             text-decoration: none;
             font-size: 0.9rem;
             font-weight: 600;
-            transition: all 0.3s ease;
+            transition: border-color 0.2s, background-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
         }
         .btn-header:hover {
             border-color: rgba(139, 92, 246, 0.5);
@@ -155,11 +129,11 @@
             background: var(--grad);
             color: #fff;
             text-decoration: none;
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
             font-size: 1rem;
             font-weight: 600;
             box-shadow: 0 10px 30px rgba(139, 92, 246, 0.25);
-            transition: all 0.3s ease;
+            transition: border-color 0.2s, background-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
         }
         .hero-cta:hover {
             transform: translateY(-2px);
@@ -171,7 +145,7 @@
             display: flex; align-items: center; justify-content: center;
             gap: 0.9rem;
             margin: 0 auto 1.2rem;
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
             font-size: 0.78rem;
             font-weight: 600;
             letter-spacing: 4px;
@@ -205,9 +179,7 @@
             content: ''; flex-grow: 1; height: 1px; background: var(--border);
         }
 
-        /* Появление при скролле */
-        .reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
-        .reveal.visible { opacity: 1; transform: none; }
+        /* Секции показываются сразу — без анимации появления */
 
         /* Карточка сборки */
         .card {
@@ -217,7 +189,7 @@
             padding: 1.8rem;
             cursor: pointer;
             display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
-            transition: all 0.3s ease;
+            transition: border-color 0.2s, background-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
         }
         .card:hover {
             border-color: rgba(139, 92, 246, 0.5);
@@ -291,7 +263,7 @@
 
         .card-arrow {
             font-size: 1.5rem; color: var(--muted);
-            transition: all 0.3s ease;
+            transition: border-color 0.2s, background-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
         }
         .card:hover .card-arrow {
             color: var(--text); transform: translateX(5px);
@@ -311,10 +283,9 @@
         /* Модальное окно */
         .modal-overlay {
             display: none; position: fixed; inset: 0;
-            background: rgba(0,0,0,0.6);
-            backdrop-filter: blur(8px);
+            background: rgba(0,0,0,0.78);
             z-index: 1000; justify-content: center; align-items: center;
-            padding: 1rem; animation: fadeIn .3s ease;
+            padding: 1rem;
         }
         .modal-overlay.active { display: flex; }
         .modal-content {
@@ -323,7 +294,6 @@
             border-radius: 20px;
             padding: 2.5rem; max-width: 480px; width: 100%; text-align: center;
             max-height: 88vh; overflow-y: auto; position: relative;
-            animation: slideUp .4s ease;
         }
         .close-btn {
             position: absolute; top: 15px; right: 20px;
@@ -347,7 +317,7 @@
             font-size: 0.8rem;
             font-weight: 600;
             letter-spacing: 0.5px;
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
         }
         .meta-badges {
             display: flex;
@@ -365,7 +335,7 @@
             font-size: 0.78rem;
             font-weight: 600;
             letter-spacing: 0.3px;
-            font-family: 'Space Grotesk', sans-serif;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
         }
 
         /* Вкладки в модалке */
@@ -388,7 +358,7 @@
             font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: background-color 0.2s, color 0.2s;
         }
         .tab-btn:hover { color: var(--text); }
         .tab-btn.active {
@@ -396,7 +366,7 @@
             color: #fff;
         }
         .tab-panel { display: none; }
-        .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+        .tab-panel.active { display: block; }
 
         .empty-state {
             padding: 2rem 1rem;
@@ -426,7 +396,7 @@
             border-radius: 12px; border: none;
             background: var(--grad); color: #fff; text-decoration: none;
             font-weight: 600; font-size: 1rem; cursor: pointer;
-            transition: all 0.3s ease;
+            transition: border-color 0.2s, background-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
         }
         .btn:hover {
             transform: translateY(-2px);
@@ -458,9 +428,6 @@
             margin-top: auto; padding: 2rem; text-align: center;
             color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border);
         }
-
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
 
         /* Адаптив */
         @media (max-width: 640px) {
@@ -645,13 +612,7 @@
             content.querySelector('#' + panelId).classList.add('active');
         }
 
-        // Анимация появления секций
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) entry.target.classList.add('visible');
-            });
-        }, { threshold: 0.15 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
     </script>
 
 </body>
